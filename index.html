@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Закрытый сайт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #0f0f14;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #content {
+      display: none;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🔒 Введите пароль</h2>
+<input type="password" id="password" placeholder="Пароль">
+<br>
+<button onclick="checkPassword()">Войти</button>
+
+<div id="content">
+  <h1>✨ Добро пожаловать</h1>
+  <p>Это мой закрытый сайт.</p>
+</div>
+
+<script>
+  function checkPassword() {
+    const pass = document.getElementById("password").value;
+    const correctPassword = "120924"; // ← здесь твой пароль
+
+    if (pass === correctPassword) {
+      document.getElementById("content").style.display = "block";
+    } else {
+      alert("Неверный пароль 😢");
+    }
+  }
+</script>
+
+</body>
+</html>
