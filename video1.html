@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Закрытый сайт с видео 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { background: #0f0f14; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    input, button { padding: 12px; font-size: 16px; margin-top: 10px; }
+    #content { display: none; margin-top: 40px; }
+    video { margin-top: 20px; max-width: 90%; }
+  </style>
+</head>
+<body>
+
+<h2>🔒 Введите пароль</h2>
+<input type="password" id="password" placeholder="Пароль">
+<br>
+<button onclick="checkPassword()">Войти</button>
+
+<div id="content">
+  <h1>✨ Добро пожаловать</h1>
+  <p>Вот твоё видео:</p>
+  <video controls>
+    <source src="video1.mp4" type="video/mp4">
+    Ваш браузер не поддерживает видео.
+  </video>
+</div>
+
+<script>
+function checkPassword() {
+  const pass = document.getElementById("password").value;
+  const correctPassword = "120924";
+
+  if (pass === correctPassword) {
+    document.getElementById("content").style.display = "block";
+    document.getElementById("password").style.display = "none";
+    document.querySelector("button").style.display = "none";
+  } else {
+    alert("Неверный пароль 😢");
+  }
+}
+</script>
+
+</body>
+</html>
